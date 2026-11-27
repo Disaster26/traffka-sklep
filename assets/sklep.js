@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var PROG = 200, KLUCZ = 'tk_koszyk';
+  var PROG = 499, KLUCZ = 'tk_koszyk';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var R = (function () { var l = $('link[rel=stylesheet][href*="sklep.css"]'); return l ? l.getAttribute('href').replace(/assets\/sklep\.css.*$/, '') : ''; })();
@@ -157,5 +157,17 @@
     var wstaw = function () { if (m.dataset.ok) return; m.dataset.ok = 1; m.innerHTML = '<iframe src="' + m.getAttribute('data-mapa') + '" title="Mapa dojazdu: Studzianki 118a, Rzeszów" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>'; };
     m.addEventListener('click', wstaw);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { wstaw(); o.disconnect(); } }, { rootMargin: '200px' }).observe(m);
+  });
+  // raty: kalkulator na karcie produktu
+  $$('[data-raty]').forEach(function (b) {
+    var cena = parseFloat(b.getAttribute('data-raty')) || 0, k = $('[data-raty-k]', b), n = 10, bank = '';
+    var nazwy = { santander: 'Santander Consumer Bank', bnp: 'BNP Paribas' };
+    function licz() {
+      $$('.raty-l button', b).forEach(function (x) { x.classList.toggle('akt', +x.getAttribute('data-n') === n); });
+      $('[data-raty-x]', b).textContent = n; $('[data-raty-r]', b).textContent = cena ? zl(Math.ceil(cena / n * 100) / 100) : '-';
+      $('[data-raty-n]', b).textContent = 'Raty ' + nazwy[bank] + (cena ? ' dla ceny ' + zl(cena) : '');
+    }
+    $$('.raty-bank', b).forEach(function (x) { x.onclick = function () { var nb = x.getAttribute('data-bank'); var zw = !k.hidden && bank === nb; bank = nb; k.hidden = zw; $$('.raty-bank', b).forEach(function (y) { y.classList.toggle('akt', !zw && y === x); y.setAttribute('aria-expanded', String(!zw && y === x)); }); if (!zw) licz(); }; });
+    $$('.raty-l button', b).forEach(function (x) { x.onclick = function () { n = +x.getAttribute('data-n'); licz(); }; });
   });
 })();
