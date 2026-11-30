@@ -45,16 +45,18 @@
   if (lista) {
     var karty = $$('.karta', lista), siatka = $('.siatka', lista), kolej = karty.slice();
     var f = $('#filtry'), prm = new URLSearchParams(location.search);
-    ['pow', 'naped', 'marka', 'pod'].forEach(function (n) { prm.getAll(n).forEach(function (v) { var i = $('input[name="' + n + '"][value="' + v.replace(/"/g, '') + '"]', f); if (i) i.checked = true; }); });
+    ['pow', 'naped', 'nav', 'przewod', 'marka', 'pod'].forEach(function (n) { prm.getAll(n).forEach(function (v) { var i = $('input[name="' + n + '"][value="' + v.replace(/"/g, '') + '"]', f); if (i) i.checked = true; }); });
     if (prm.get('promo')) { var pi = $('input[name=promo]', f); if (pi) pi.checked = true; }
     var szukane = (prm.get('q') || '').toLowerCase().trim();
     if (szukane) { var qi = $('#q'); if (qi) qi.value = prm.get('q'); }
+    // pole moze miec kilka wartosci rozdzielonych | (np. nawigacja hybrydowa: hybryda|rtk|wizja)
+    function ma(v, x) { return (v || '').split('|').indexOf(x) >= 0; }
     function wart(n) { return $$('input[name="' + n + '"]:checked', f).map(function (i) { return i.value; }); }
     function pasuje(k, pomin) {
       var d = k.dataset, w;
       if (szukane && szukane.split(/\s+/).some(function (s) { return (d.nazwa + ' ' + d.marka.toLowerCase()).indexOf(s) < 0; })) return false;
-      var pola = ['pow', 'naped', 'marka', 'pod'];
-      for (var i = 0; i < pola.length; i++) { if (pola[i] === pomin) continue; w = wart(pola[i]); if (w.length && w.indexOf(d[pola[i]] || '') < 0) return false; }
+      var pola = ['pow', 'naped', 'nav', 'przewod', 'marka', 'pod'];
+      for (var i = 0; i < pola.length; i++) { if (pola[i] === pomin) continue; w = wart(pola[i]); if (w.length && !w.some(function (x) { return ma(d[pola[i]], x); })) return false; }
       var c = parseFloat(d.cena), mn = parseFloat($('input[name=cmin]', f).value), mx = parseFloat($('input[name=cmax]', f).value);
       if ((mn || mx) && !c) return false;
       if (mn && c < mn) return false; if (mx && c > mx) return false;
@@ -68,7 +70,7 @@
       $('[data-wynik]').textContent = n; $('[data-brak]').hidden = n > 0;
       $$('.ch', f).forEach(function (l) {
         var i = $('input', l), em = $('[data-ile]', l); if (!em) return;
-        var ile = karty.filter(function (k) { return pasuje(k, i.name) && (k.dataset[i.name] || '') === i.value; }).length;
+        var ile = karty.filter(function (k) { return pasuje(k, i.name) && ma(k.dataset[i.name], i.value); }).length;
         em.textContent = ile; l.classList.toggle('zero', !ile && !i.checked);
       });
       var akt = $('[data-aktywne]'); akt.innerHTML = '';
@@ -76,7 +78,7 @@
       if (szukane) { var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Szukane: ' + szukane; b.onclick = function () { szukane = ''; odswiez(true); }; akt.appendChild(b); }
       if (zapiszUrl && history.replaceState) {
         var p = new URLSearchParams();
-        ['pow', 'naped', 'marka', 'pod'].forEach(function (nm) { wart(nm).forEach(function (v) { p.append(nm, v); }); });
+        ['pow', 'naped', 'nav', 'przewod', 'marka', 'pod'].forEach(function (nm) { wart(nm).forEach(function (v) { p.append(nm, v); }); });
         if (szukane) p.set('q', szukane);
         history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : ''));
       }
