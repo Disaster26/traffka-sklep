@@ -142,7 +142,6 @@
     var s = podsum();
     zam.addEventListener('change', function () {
       var d = (zam.dostawa && zam.dostawa.value) || '';
-      $('[data-paczkomat]').hidden = d !== 'paczkomat';
       var t = d === 'odbior' ? 'bezpłatnie' : !d ? '-' : (s >= PROG ? 'darmowa' : 'wg cennika dostawy');
       $('[data-dostawa-z]').textContent = t;
     });
