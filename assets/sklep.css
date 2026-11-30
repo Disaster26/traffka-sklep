@@ -301,3 +301,4 @@ h1{font-size:clamp(30px,4.2vw,52px)}h2{font-size:clamp(24px,2.6vw,34px)}h3{font-
 [hidden]{display:none!important}
 .form input[type=checkbox],.zam input[type=checkbox]{width:18px!important;padding:0}
 @media (max-width:600px){.cookies div{flex:auto;flex-wrap:wrap}.cookies div .btn{min-width:0}}
+.p-wersje{border:0;padding:0;margin:0 0 14px;display:grid;gap:8px;min-width:0}.p-wersje legend{font:700 15px var(--fb);color:var(--ink);margin-bottom:8px;padding:0}.p-wersje .opcja{background:#fff}.p-wersje .opcja b{display:block;color:var(--ink)}.p-wersje em{font-style:normal;color:var(--tt);margin-left:6px;white-space:nowrap}.p-wersje small{display:block;font-size:13px;color:var(--mut);margin-top:2px}.p-wersje input{margin-top:3px;accent-color:var(--g)}.raty-o{margin:0 0 6px;font-size:14px;color:var(--ink)}.raty-lista{padding-left:18px}

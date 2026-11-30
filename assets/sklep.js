@@ -160,14 +160,38 @@
   });
   // raty: kalkulator na karcie produktu
   $$('[data-raty]').forEach(function (b) {
-    var cena = parseFloat(b.getAttribute('data-raty')) || 0, k = $('[data-raty-k]', b), n = 10, bank = '';
+    // liczba rat 0% osobno dla kazdego banku (data-raty-cfg)
+    var k = $('[data-raty-k]', b), n = 10, bank = '', cfg = {};
+    try { cfg = JSON.parse(b.getAttribute('data-raty-cfg') || '{}'); } catch (e) {}
     var nazwy = { santander: 'Santander Consumer Bank', bnp: 'BNP Paribas' };
     function licz() {
+      var cena = parseFloat(b.getAttribute('data-raty')) || 0;
       $$('.raty-l button', b).forEach(function (x) { x.classList.toggle('akt', +x.getAttribute('data-n') === n); });
       $('[data-raty-x]', b).textContent = n; $('[data-raty-r]', b).textContent = cena ? zl(Math.ceil(cena / n * 100) / 100) : '-';
       $('[data-raty-n]', b).textContent = 'Raty ' + nazwy[bank] + (cena ? ' dla ceny ' + zl(cena) : '');
+      var o = $('[data-raty-o]', b); if (o) o.textContent = (cfg[bank] && cfg[bank].opis) || '';
     }
-    $$('.raty-bank', b).forEach(function (x) { x.onclick = function () { var nb = x.getAttribute('data-bank'); var zw = !k.hidden && bank === nb; bank = nb; k.hidden = zw; $$('.raty-bank', b).forEach(function (y) { y.classList.toggle('akt', !zw && y === x); y.setAttribute('aria-expanded', String(!zw && y === x)); }); if (!zw) licz(); }; });
-    $$('.raty-l button', b).forEach(function (x) { x.onclick = function () { n = +x.getAttribute('data-n'); licz(); }; });
+    function przyciski() {
+      var l = $('.raty-l', b), r = (cfg[bank] && cfg[bank].raty) || [10];
+      n = r[r.length - 1];
+      l.innerHTML = r.map(function (x) { return '<button type="button" data-n="' + x + '">' + x + '</button>'; }).join('');
+      $$('button', l).forEach(function (x) { x.onclick = function () { n = +x.getAttribute('data-n'); licz(); }; });
+    }
+    b.licz = function () { if (!k.hidden) licz(); };
+    $$('.raty-bank', b).forEach(function (x) { x.onclick = function () { var nb = x.getAttribute('data-bank'); var zw = !k.hidden && bank === nb; bank = nb; k.hidden = zw; $$('.raty-bank', b).forEach(function (y) { y.classList.toggle('akt', !zw && y === x); y.setAttribute('aria-expanded', String(!zw && y === x)); }); if (!zw) { przyciski(); licz(); } }; });
+  });
+  // wersje produktu (samo urzadzenie / zestaw): cena, koszyk i raty
+  $$('[data-wersje]').forEach(function (f) {
+    var box = f.closest('.p-info-k'), btn = $('.p-kup [data-kup]', box), cb = $('.p-cena b', box), r = $('[data-raty]', box);
+    var baza = f.getAttribute('data-baza') || '';
+    $$('input', f).forEach(function (i) {
+      i.onchange = function () {
+        var c = parseFloat(i.getAttribute('data-wc'));
+        btn.setAttribute('data-c', c); btn.setAttribute('data-n', i.getAttribute('data-wn'));
+        btn.setAttribute('data-kup', baza + i.value);
+        if (cb) cb.textContent = zl(c);
+        if (r) { r.setAttribute('data-raty', c); if (r.licz) r.licz(); }
+      };
+    });
   });
 })();
