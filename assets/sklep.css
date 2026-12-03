@@ -1,3 +1,5 @@
+@font-face{font-family:"Archivo fb";src:local("Arial Bold"),local("Arial-BoldMT"),local("Arial");font-weight:600 700;size-adjust:98.2%;ascent-override:89%;descent-override:21%;line-gap-override:0%}
+@font-face{font-family:"Inter fb";src:local("Arial");size-adjust:106.9%;ascent-override:90.2%;descent-override:22.5%;line-gap-override:0%}
 @font-face{font-family:"Archivo";font-weight:600;font-display:swap;src:url(fonts/archivo-600-rdzen.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00B2,U+00D3,U+00F3,U+2013-2014,U+2018-201E,U+2022,U+2026}
 @font-face{font-family:"Archivo";font-weight:600;font-display:swap;src:url(fonts/archivo-600-pl.woff2) format("woff2");unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
 @font-face{font-family:"Archivo";font-weight:700;font-display:swap;src:url(fonts/archivo-700-rdzen.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00B2,U+00D3,U+00F3,U+2013-2014,U+2018-201E,U+2022,U+2026}
@@ -6,7 +8,7 @@
 @font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(fonts/inter-400-pl.woff2) format("woff2");unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
 @font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(fonts/inter-600-rdzen.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00B2,U+00D3,U+00F3,U+2013-2014,U+2018-201E,U+2022,U+2026}
 @font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(fonts/inter-600-pl.woff2) format("woff2");unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
-:root{--z:#FFC72C;--zd:#F2B400;--t:#00B398;--tt:#00796A;--g:#1C2226;--ink:#161B1E;--tx:#2A3236;--mut:#56626A;--line:#DCE3E2;--jasna:#EEF2F1;--mieta:#E3F4F0;--r:12px;--fh:"Archivo",system-ui,sans-serif;--fb:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--wrap:1320px}
+:root{--z:#FFC72C;--zd:#F2B400;--t:#00B398;--tt:#00796A;--g:#1C2226;--ink:#161B1E;--tx:#2A3236;--mut:#56626A;--line:#DCE3E2;--jasna:#EEF2F1;--mieta:#E3F4F0;--r:12px;--fh:"Archivo","Archivo fb",system-ui,sans-serif;--fb:"Inter","Inter fb",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--wrap:1320px}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:120px}
 body{margin:0;background:#fff;color:var(--tx);font:16px/1.6 var(--fb);overflow-x:hidden}
